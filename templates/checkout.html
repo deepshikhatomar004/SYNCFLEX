@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syncflex | Checkout</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f4f5f7;color:#111}
+.container{max-width:1100px;margin:40px auto;display:grid;grid-template-columns:2fr 1fr;gap:30px;padding:0 20px}
+.box{background:white;padding:25px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+input, textarea{width:100%;padding:12px;margin-top:10px;border:1px solid #ddd;border-radius:10px}
+textarea{height:90px;resize:none}
+.product{display:flex;justify-content:space-between;margin:10px 0;gap:14px}
+.total{border-top:1px solid #ddd;margin-top:10px;padding-top:10px;font-size:18px;font-weight:bold}
+button{width:100%;padding:14px;margin-top:20px;background:orangered;border:none;color:white;font-size:16px;border-radius:12px;cursor:pointer}
+button:hover{opacity:.92}
+.label{font-size:13px;color:#666;margin-top:12px}
+@media(max-width:768px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{% include 'popup.html' %}
+<div class="container">
+<div class="box">
+<h3>Delivery Address</h3>
+<div class="label">Saved recent address from your profile is already filled below.</div>
+<input type="text" id="name" placeholder="Full Name" value="{{ user_obj.username|default:'' }}" required>
+<input type="text" id="phone" placeholder="Phone Number" value="{{ user_obj.phone|default:'' }}" required>
+<input type="text" id="city" placeholder="City" required>
+<input type="text" id="pincode" placeholder="Pincode" required>
+<textarea id="address" placeholder="Full Address" required>{{ user_obj.recent_address|default:user_obj.address }}</textarea>
+</div>
+<div class="box">
+<h3>Order Summary</h3>
+<div id="cartItems"></div>
+<div class="product"><span><b>Items Total</b></span><span>₹<span id="itemsTotal"></span></span></div>
+<div class="product"><span><b>Shipping</b></span><span>₹<span id="shipping"></span></span></div>
+<div class="total">Total: ₹<span id="total"></span></div>
+<button onclick="placeOrder()">Place Order (COD)</button>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let itemsTotal = 0, shipping = 0, itemsHTML = '';
+  if(cart.length === 0){
+    document.getElementById('cartItems').innerHTML = '<p>Your cart is empty 🛒</p>';
+    document.getElementById('itemsTotal').innerText = '0';
+    document.getElementById('shipping').innerText = '0';
+    document.getElementById('total').innerText = '0';
+    showPopup('Your cart is empty.', 'warning');
+    return;
+  }
+  cart.forEach(item => {
+    let qty = Number(item.qty || 1);
+    let totalPrice = Number(item.price || 0) * qty;
+    itemsHTML += `<div class="product"><span>${item.name} (x${qty})</span><span>₹${totalPrice}</span></div>`;
+    itemsTotal += totalPrice;
+  });
+  shipping = itemsTotal > 2000 ? 0 : 100;
+  let finalTotal = itemsTotal + shipping;
+  document.getElementById('cartItems').innerHTML = itemsHTML;
+  document.getElementById('itemsTotal').innerText = itemsTotal;
+  document.getElementById('shipping').innerText = shipping;
+  document.getElementById('total').innerText = finalTotal;
+});
+
+function getCookie(name){
+  let cookieValue = null;
+  if(document.cookie && document.cookie !== ''){
+    const cookies = document.cookie.split(';');
+    for(let i=0;i<cookies.length;i++){
+      const cookie = cookies[i].trim();
+      if(cookie.substring(0, name.length + 1) === (name + '=')){
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+async function placeOrder(){
+  let name = document.getElementById('name').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let city = document.getElementById('city').value.trim();
+  let pincode = document.getElementById('pincode').value.trim();
+  let address = document.getElementById('address').value.trim();
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  if(!name || !phone || !city || !pincode || !address){ showPopup('Please fill delivery address.', 'warning'); return; }
+  if(cart.length === 0){ showPopup('Your cart is empty!', 'warning'); return; }
+
+  const response = await fetch('{% url 'place_order' %}', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken')},
+    body: JSON.stringify({name, phone, city, pincode, address, cart})
+  });
+  const data = await response.json();
+  if(!response.ok || !data.ok){ showPopup(data.message || 'Order failed.', 'error'); return; }
+  showPopup('Order placed successfully! Redirecting to tracking...', 'success');
+  localStorage.removeItem('cart');
+  setTimeout(()=> window.location.href = data.redirect_url, 1200);
+}
+</script>
+</body>
+</html>

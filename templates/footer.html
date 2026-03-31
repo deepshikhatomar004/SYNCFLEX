@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+
+.syncflex-footer {
+  background: black;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-box h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #00ffcc;
+}
+
+.footer-box h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.footer-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-box ul li {
+  margin-bottom: 10px;
+}
+
+.footer-box ul li a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-box ul li a:hover {
+  color: #00ffcc;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 14px;
+  color: #ccc;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  color: #00ffcc;
+}
+
+.app-title {
+  margin-top: 20px;
+}
+
+.app-buttons img {
+  width: 130px;
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.footer-bottom {
+  background: orangered;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+</style>
+  
+</head>
+<body>
+    
+
+
+<!-- Footer -->
+    <footer class="syncflex-footer">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div class="footer-box">
+      <img src="{% static 'Images/syncflex_logo.png' %}" width="100px" height="100px">
+      <p>
+        Syncflex is your trusted online destination for premium
+        supplements, proteins, and fitness nutrition. Fuel your body
+        with quality products.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">My Account</a></li>
+        <li><a href="#">My Orders</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Store Locator</a></li>
+        <li><a href="#">Become a Seller</a></li>
+      </ul>
+    </div>
+
+    <!-- Policies -->
+    <div class="footer-box">
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Social + App -->
+    <div class="footer-box">
+      <h4>Connect With Us</h4>
+      <div class="social-icons">
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Facebook</a>
+      </div>
+
+      <h4 class="app-title">Download App</h4>
+      <div class="app-buttons">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Syncflex. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

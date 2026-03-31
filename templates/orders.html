@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | SyncFlex</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#ff512f,#ff7b00);min-height:100vh;padding:40px 20px}
+.container{max-width:1050px;margin:auto;background:#fff;padding:30px;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,0.2)}
+h2{text-align:center;margin-bottom:25px;color:#ff4d00}.card{border:1px solid #eee;border-radius:16px;padding:18px;margin-bottom:16px}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.items{margin-top:14px;background:#fafafa;padding:14px;border-radius:12px}.item-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.item-row:last-child{border-bottom:none}.status{font-weight:700}.Pending{color:#ff9800}.Processing{color:#8e24aa}.Shipped{color:#2196f3}.Delivered{color:#28a745}.Cancelled{color:#e53935}.btn{display:inline-block;margin-top:15px;padding:10px 22px;background:#ff512f;color:#fff;border-radius:25px;text-decoration:none}.empty{text-align:center;color:#666;padding:25px}
+</style>
+</head>
+<body>
+{% include 'popup.html' %}
+<div class="container">
+  <h2>🛒 My Orders</h2>
+  {% if orders %}
+    {% for order in orders %}
+      <div class="card">
+        <div class="top">
+          <div>
+            <h3>Order #{{ order.id }}</h3>
+            <p>{{ order.created_at }}</p>
+            <p>Actual Amount: ₹{{ order.subtotal }}</p>
+            <p>Shipping: ₹{{ order.shipping }}</p>
+            <p><strong>Total Amount: ₹{{ order.total_amount }}</strong></p>
+          </div>
+          <div>
+            <p class="status {{ order.status }}">{{ order.status }}</p>
+            <a href="{% url 'track_order' order.id %}" class="btn">Track Order</a>
+          </div>
+        </div>
+        <div class="items">
+          {% for item in order.items.all %}
+            <div class="item-row">
+              <span>{{ item.product_name }} × {{ item.quantity }}</span>
+              <span>₹{{ item.price }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No orders found yet.</div>
+  {% endif %}
+  <a href="{% url 'home' %}" class="btn">⬅ Back to Home</a>
+</div>
+</body>
+</html>

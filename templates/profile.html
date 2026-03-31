@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | SyncFlex</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#111,#2a2a2a);min-height:100vh;padding:30px}
+.profile-container{max-width:900px;margin:auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.profile-header{text-align:center;padding:32px;background:linear-gradient(135deg,#ff512f,#ff7b00);color:#fff}
+.avatar{width:88px;height:88px;border-radius:50%;background:#fff;color:#ff512f;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.profile-body{padding:28px}
+.profile-info{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info-box{background:#f9f9f9;padding:16px;border-radius:16px}
+.info-box h4{color:#ff512f;margin-bottom:8px}.info-box input,.info-box textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #ddd}
+.info-box textarea{resize:none;height:90px}
+.profile-actions{text-align:center;margin-top:24px}.btn{padding:12px 28px;border:none;border-radius:30px;cursor:pointer;font-weight:600;margin:8px;text-decoration:none;display:inline-block}
+.edit-btn{background:linear-gradient(to right,#ff512f,#ff7b00);color:#fff}.logout-btn{background:#222;color:#fff}.secondary{background:#f1f1f1;color:#222}
+@media(max-width:768px){.profile-info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{% include 'popup.html' %}
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="avatar">{{ user_obj.username|first|upper }}</div>
+    <h2>{{ user_obj.username }}</h2>
+    <p>Manage your profile and saved delivery details</p>
+  </div>
+  <div class="profile-body">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="profile-info">
+        <div class="info-box"><h4>Username</h4><input type="text" name="username" value="{{ user_obj.username }}" required></div>
+        <div class="info-box"><h4>Email</h4><input type="email" name="email" value="{{ user_obj.email }}" required></div>
+        <div class="info-box"><h4>Phone</h4><input type="text" name="phone" value="{{ user_obj.phone }}" required></div>
+        <div class="info-box"><h4>Gender</h4><input type="text" name="gender" value="{{ user_obj.gender }}"></div>
+        <div class="info-box"><h4>Main Address</h4><textarea name="address" required>{{ user_obj.address }}</textarea></div>
+        <div class="info-box"><h4>Recent Delivery Address</h4><textarea readonly>{{ user_obj.recent_address|default:'No recent delivery address saved yet.' }}</textarea></div>
+      </div>
+      <div class="profile-actions">
+        <button type="submit" class="btn edit-btn">Update Profile</button>
+        <a href="{% url 'my_orders' %}" class="btn secondary">My Orders</a>
+        <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

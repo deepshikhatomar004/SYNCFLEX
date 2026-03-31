@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+<head>
+<meta charset="UTF-8">
+<title>Whey Proteins | Syncflex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff;
+
+}
+
+/* Breadcrumb */
+
+.breadcrumb{
+font-size:13px;
+color:#777;
+margin-bottom:15px;
+}
+
+.breadcrumb b{
+color:#000;
+font-weight:500;
+}
+
+/* Header */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.rating{
+font-size:20px;
+font-weight:600;
+}
+
+/* Products */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.name{
+font-size:14px;
+margin:10px 0;
+}
+
+.price{
+font-weight:600;
+}
+
+.off{
+color:green;
+font-size:13px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.cart{
+flex:1;
+border:1px solid #000;
+padding:8px;
+background:white;
+cursor:pointer;
+}
+
+.buy{
+flex:1;
+background:orange;
+border:none;
+padding:8px;
+cursor:pointer;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background-color:goldenrod;
+}
+
+
+
+</style>
+</head>
+
+<body>
+  {% include 'header.html' %}
+<br><br>
+<!--Products-->
+
+<div class="products">
+
+
+
+<!-- CARD 1 -->
+<div class="card">
+<img src=" https://i0.wp.com/exaltsupps.in/wp-content/uploads/2023/11/PRIORITY-COOKIE-PISTACHIO-2Kg-Front%403x-scaled.webp">
+<h4>The Priority  Whey Protein </h4>
+<div class="price">₹1,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('The Priority  Whey Protein',1599,'https://i0.wp.com/exaltsupps.in/wp-content/uploads/2023/11/PRIORITY-COOKIE-PISTACHIO-2Kg-Front%403x-scaled.webp')">Add to Cart</button>
+<button class="buy" onclick="buyNow('The Priority  Whey Protein',1599,'https://i0.wp.com/exaltsupps.in/wp-content/uploads/2023/11/PRIORITY-COOKIE-PISTACHIO-2Kg-Front%403x-scaled.webp')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+<!-- CARD 2 -->
+<div class="card">
+<img src="https://ussupplements.in/wp-content/uploads/2024/05/IMG_4984.jpeg">
+<h4>Daily Scoop Builder Whey Protein</h4>
+<div class="price">₹3,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Daily Scoop Builder Whey Protein',3599,'https://ussupplements.in/wp-content/uploads/2024/05/IMG_4984.jpeg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Daily Scoop Builder Whey Protein',3599,'https://ussupplements.in/wp-content/uploads/2024/05/IMG_4984.jpeg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+<img src="https://desinutri.in/cdn/shop/files/8.jpg?v=1732345286">
+<h4>Total Nutrition Whey Protein </h4>
+<div class="price">₹2,300 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Total Nutrition Whey Protein',2300,'https://desinutri.in/cdn/shop/files/8.jpg?v=1732345286')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Total Nutrition Whey Protein',2300,'https://desinutri.in/cdn/shop/files/8.jpg?v=1732345286')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+<img src=" https://healthfarmnutrition.com/cdn/shop/files/bio_s12.jpg?v=1735545447">
+<h4> Muscle BIO Whey Protein </h4>
+<div class="price">₹2,099 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Muscle BIO Whey Protein',2099,' https://healthfarmnutrition.com/cdn/shop/files/bio_s12.jpg?v=1735545447')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Muscle BIO Whey Protein',2099,' https://healthfarmnutrition.com/cdn/shop/files/bio_s12.jpg?v=1735545447')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+<!-- CARD 5 -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqHj_hHbSiLK3vRzXWBCiFgSGM1LQkcqXaJQ&s">
+<h4> MuscleBlaze Biozyme Gold Whey Protein </h4>
+<div class="price">₹1,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MuscleBlaze Biozyme Gold Whey Protein',1599,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqHj_hHbSiLK3vRzXWBCiFgSGM1LQkcqXaJQ&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow('MuscleBlaze Biozyme Gold Whey Protein',1599,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqHj_hHbSiLK3vRzXWBCiFgSGM1LQkcqXaJQ&s')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+<!-- CARD 6 -->
+<div class="card">
+  <img src=" https://richcontent.skulibrary.com/GLAN/9351978001096/1/GLAN_9351978001096-4-1.jpeg"> 
+
+  <h4>Optimum Nutrition  Isolate  Protein </h4>
+
+<div class="price">₹4,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Optimum Nutrition  Isolate  Protein',4599,' https://richcontent.skulibrary.com/GLAN/9351978001096/1/GLAN_9351978001096-4-1.jpeg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Optimum Nutrition  Isolate  Protein',4599,' https://richcontent.skulibrary.com/GLAN/9351978001096/1/GLAN_9351978001096-4-1.jpeg')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+<!-- CARD 7 -->
+<div class="card">
+<img src=" https://cdn.shopify.com/s/files/1/2640/1510/products/Whey-Protein-Isolate-2-lb_Unflavored_merged.jpg?v=1637792822">
+<h4>NutrBio Whey Protein Isolate</h4>
+<div class="price">₹5,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('NutrBio Whey Protein Isolate',5599,' https://cdn.shopify.com/s/files/1/2640/1510/products/Whey-Protein-Isolate-2-lb_Unflavored_merged.jpg?v=1637792822')">Add to Cart</button>
+<button class="buy" onclick="buyNow('NutrBio Whey Protein Isolate',5599,' https://cdn.shopify.com/s/files/1/2640/1510/products/Whey-Protein-Isolate-2-lb_Unflavored_merged.jpg?v=1637792822')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="card">
+<img src="https://desinutri.in/cdn/shop/files/8.jpg?v=1732345286">
+<h4>Total Nutrition Whey Protein </h4>
+<div class="price">₹2,300 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Total Nutrition Whey Protein',2300,'https://desinutri.in/cdn/shop/files/8.jpg?v=1732345286')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Total Nutrition Whey Protein',2300,'https://desinutri.in/cdn/shop/files/8.jpg?v=1732345286')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 9 -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV8YryzN68tECXurkwciT_1cFecNkcX_7_pA&s">
+<h4> MegaGrow Whey  Isolate Protein </h4>
+<div class="price">₹4,800 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MegaGrow Whey  Isolate Protein',4800,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV8YryzN68tECXurkwciT_1cFecNkcX_7_pA&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow('MegaGrow Whey  Isolate Protein',4800,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV8YryzN68tECXurkwciT_1cFecNkcX_7_pA&s')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+<!-- CARD 10 -->
+<div class="card">
+<img src="https://in.enhancedlabs.com/cdn/shop/files/Isolate_Cookie_1_1080x.jpg?v=1764335620">
+<h4> Enchanced Whey Isolate Protein </h4>
+<div class="price">₹2,699 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart(' Enchanced Whey Isolate Protein',2699,'https://in.enhancedlabs.com/cdn/shop/files/Isolate_Cookie_1_1080x.jpg?v=1764335620')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' Enchanced Whey Isolate Protein',2699,'https://in.enhancedlabs.com/cdn/shop/files/Isolate_Cookie_1_1080x.jpg?v=1764335620')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 11 -->
+<div class="card">
+<img src=" https://img8.hkrtcdn.com/cdn-cgi/image/width=230,height=230,dpr=2.625/40660/prd_4065947-MuscleBlaze-Biozyme-IsoZero-2.2-lb-Low-Carb-Ice-Cream-Chocolate_o.jpg">
+<h4> MuscleBlaze Whey Protein Isolate </h4>
+<div class="price">₹7,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MuscleBlaze Whey Protein Isolate',7599,' https://img8.hkrtcdn.com/cdn-cgi/image/width=230,height=230,dpr=2.625/40660/prd_4065947-MuscleBlaze-Biozyme-IsoZero-2.2-lb-Low-Carb-Ice-Cream-Chocolate_o.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('MuscleBlaze Whey Protein Isolate',7599,' https://img8.hkrtcdn.com/cdn-cgi/image/width=230,height=230,dpr=2.625/40660/prd_4065947-MuscleBlaze-Biozyme-IsoZero-2.2-lb-Low-Carb-Ice-Cream-Chocolate_o.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+</div>
+
+<br><br>
+
+{% include 'footer.html' %}
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ADD TO CART
+function addToCart(name, price, image) {
+    const product = { name, price, image, qty: 1 };
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// BUY NOW
+function buyNow(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Direct cart page
+    window.location.href = "/cart/";
+}
+
+
+
+</script>
+</body>
+</html>

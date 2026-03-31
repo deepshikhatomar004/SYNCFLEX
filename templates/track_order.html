@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order | SyncFlex</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f6f7fb;padding:30px}.wrap{max-width:920px;margin:auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.head{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}.badge{padding:8px 14px;border-radius:999px;background:#fff3e0;color:#ff7b00;font-weight:700}.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}.step{padding:14px;border-radius:14px;background:#f1f1f1;text-align:center;font-weight:600}.active{background:linear-gradient(135deg,#ff512f,#ff7b00);color:#fff}.items{margin-top:15px}.row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0}.btn{display:inline-block;margin-top:18px;padding:10px 22px;background:#111;color:#fff;border-radius:24px;text-decoration:none}
+@media(max-width:768px){.progress{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h2>Track Order #{{ order.id }}</h2>
+      <p>{{ order.full_name }} • {{ order.phone }}</p>
+      <p>{{ order.address }}, {{ order.city }} - {{ order.pincode }}</p>
+    </div>
+    <div class="badge">{{ order.status }}</div>
+  </div>
+  <div class="progress">
+    <div class="step {% if order.status == 'Pending' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}active{% endif %}">Pending</div>
+    <div class="step {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}active{% endif %}">Processing</div>
+    <div class="step {% if order.status == 'Shipped' or order.status == 'Delivered' %}active{% endif %}">Shipped</div>
+    <div class="step {% if order.status == 'Delivered' %}active{% endif %}">Delivered</div>
+  </div>
+  <h3>Items</h3>
+  <div class="items">
+    {% for item in order.items.all %}
+      <div class="row"><span>{{ item.product_name }} × {{ item.quantity }}</span><span>₹{{ item.price }}</span></div>
+    {% endfor %}
+  </div>
+  <div class="row"><span>Actual Amount</span><strong>₹{{ order.subtotal }}</strong></div>
+  <div class="row"><span>Shipping</span><strong>₹{{ order.shipping }}</strong></div>
+  <div class="row"><strong>Total Amount</strong><strong>₹{{ order.total_amount }}</strong></div>
+  <a href="{% url 'my_orders' %}" class="btn">View My Orders</a>
+</div>
+</body>
+</html>

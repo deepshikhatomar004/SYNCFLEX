@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Orders</title>
+<style>
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#f5f7fb}.card{background:#fff;padding:22px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.06)}.order{border:1px solid #eee;border-radius:16px;padding:18px;margin-bottom:16px}.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.muted{color:#666}.items{margin-top:14px;padding:14px;background:#fafafa;border-radius:12px}.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ececec}.row:last-child{border-bottom:none}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}select{padding:10px 12px;border:1px solid #ddd;border-radius:10px}.btn{border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.save{background:#e8f0fe;color:#174ea6}.delete{background:#ffe5e2;color:#d93025}
+</style></head><body>
+{% include 'sidebar.html' %}
+{% include 'popup.html' %}
+<h1 style="margin-left: 50px;">Orders Management</h1>
+<div class="card" style="margin-left: 50px;">
+{% for order in orders %}
+  <div class="order" >
+    <div class="top">
+      <div>
+        <h3 style="margin:0 0 8px 0">Order #{{ order.id }}</h3>
+        <div class="muted">Customer: {{ order.user.username }} | {{ order.full_name }} | {{ order.phone }}</div>
+        <div class="muted">{{ order.address }}, {{ order.city }} - {{ order.pincode }}</div>
+        <div class="muted">Actual Amount: ₹{{ order.subtotal }} | Shipping: ₹{{ order.shipping }} | Total Amount: ₹{{ order.total_amount }}</div>
+        <div class="muted">Payment: {{ order.payment_method }} | Placed: {{ order.created_at }}</div>
+      </div>
+      <div><strong>{{ order.status }}</strong></div>
+    </div>
+    <div class="items">
+      {% for item in order.items.all %}<div class="row"><span>{{ item.product_name }} × {{ item.quantity }}</span><span>₹{{ item.price }}</span></div>{% endfor %}
+    </div>
+    <div class="controls">
+      <form method="post" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">{% csrf_token %}<input type="hidden" name="action" value="status"><input type="hidden" name="order_id" value="{{ order.id }}"><select name="status">{% for value,label in status_choices %}<option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn save" type="submit">Update Status</button></form>
+      <form method="post" onsubmit="return confirm('Delete this order?');">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="order_id" value="{{ order.id }}"><button class="btn delete" type="submit">Delete Order</button></form>
+    </div>
+  </div>
+{% empty %}
+  <p>No orders found.</p>
+{% endfor %}
+</div>
+</main></div></body></html>
+

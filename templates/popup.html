@@ -1,0 +1,36 @@
+<div id="syncflex-popup" style="position:fixed;top:20px;right:20px;z-index:99999;display:none;min-width:260px;max-width:340px;background:#111;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.28);font-family:'Segoe UI',sans-serif;">
+  <div id="syncflex-popup-text"></div>
+</div>
+<script>
+(function(){
+  window.showPopup = function(message, type){
+    const box = document.getElementById('syncflex-popup');
+    const text = document.getElementById('syncflex-popup-text');
+    if(!box || !text) return;
+    const colors = {
+      success: 'linear-gradient(135deg,#0f9d58,#14c46f)',
+      error: 'linear-gradient(135deg,#d93025,#ff5f57)',
+      warning: 'linear-gradient(135deg,#ff8f00,#ffb300)',
+      info: 'linear-gradient(135deg,#111,#333)'
+    };
+    box.style.background = colors[type] || colors.info;
+    text.innerText = message;
+    box.style.display = 'block';
+    clearTimeout(window.__syncflexPopupTimer);
+    window.__syncflexPopupTimer = setTimeout(()=> box.style.display='none', 2400);
+  };
+
+  window.alert = function(message){
+    window.showPopup(message, 'info');
+  };
+})();
+</script>
+{% if messages %}
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    {% for message in messages %}
+      showPopup({{ message|escapejs|safe }}, '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% else %}info{% endif %}');
+    {% endfor %}
+  });
+</script>
+{% endif %}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+<head>
+<meta charset="UTF-8">
+<title>BCAA | Syncflex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff;
+
+}
+
+/* Breadcrumb */
+
+.breadcrumb{
+font-size:13px;
+color:#777;
+margin-bottom:15px;
+}
+
+.breadcrumb b{
+color:#000;
+font-weight:500;
+}
+
+/* Header */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.rating{
+font-size:20px;
+font-weight:600;
+}
+
+/* Products */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.name{
+font-size:14px;
+margin:10px 0;
+}
+
+.price{
+font-weight:600;
+}
+
+.off{
+color:green;
+font-size:13px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.cart{
+flex:1;
+border:1px solid #000;
+padding:8px;
+background:white;
+cursor:pointer;
+}
+
+.buy{
+flex:1;
+background:orange;
+border:none;
+padding:8px;
+cursor:pointer;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background-color:goldenrod;
+}
+
+
+
+</style>
+</head>
+
+<body>
+{% include 'header.html' %}
+<br><br>
+<!-- Header -->
+
+<div class="top">
+<h2>BCAA </h2>
+<div class="rating">4.5 ★</div>
+</div>
+
+
+
+<!--Products-->
+
+<div class="products">
+
+<!-- CARD 1 -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTs5sDKcYX6v1S7kso7J_IOvWfYjuSNE3YV6Dgfuq9PCD2x__5VLS0swowasdP_xLGSiMjMqdAwWt464i-BCAViXkgaArZC_A9Z98BsB6UyWexojQg_DwBp&usqp=CAc">
+<h4> Proathlix Protein Bar with 15g Protein in 50g Bar</h4>
+<div class="price">₹1,008 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Proathlix Protein Bar with 15g Protein in 50g Bar',1008,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTs5sDKcYX6v1S7kso7J_IOvWfYjuSNE3YV6Dgfuq9PCD2x__5VLS0swowasdP_xLGSiMjMqdAwWt464i-BCAViXkgaArZC_A9Z98BsB6UyWexojQg_DwBp&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Proathlix Protein Bar with 15g Protein in 50g Bar',1008,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTs5sDKcYX6v1S7kso7J_IOvWfYjuSNE3YV6Dgfuq9PCD2x__5VLS0swowasdP_xLGSiMjMqdAwWt464i-BCAViXkgaArZC_A9Z98BsB6UyWexojQg_DwBp&usqp=CAc')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ7xbHiGSFgrBtkQZ58YbTlHYcygzUeSiHooU0NJV_SmYHizRIbGXjcdJGbRNEwWUmcwr9SCx3cjOotgMwhmNUMU_haWhAU-ue5uVAldE9HCT17xNy2oh8qV7uj_DzUK68KmnuoJWw&usqp=CAc ">
+<h4> PRO.FITNESS Chocolate Peanut Butter Protein Bars with 11g Protein </h4>
+<div class="price">₹331<span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('PRO.FITNESS Chocolate Peanut Butter Protein Bars with 11g Protein',331,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ7xbHiGSFgrBtkQZ58YbTlHYcygzUeSiHooU0NJV_SmYHizRIbGXjcdJGbRNEwWUmcwr9SCx3cjOotgMwhmNUMU_haWhAU-ue5uVAldE9HCT17xNy2oh8qV7uj_DzUK68KmnuoJWw&usqp=CAc ')">Add to Cart</button>
+<button class="buy" onclick="buyNow('PRO.FITNESS Chocolate Peanut Butter Protein Bars with 11g Protein',331,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ7xbHiGSFgrBtkQZ58YbTlHYcygzUeSiHooU0NJV_SmYHizRIbGXjcdJGbRNEwWUmcwr9SCx3cjOotgMwhmNUMU_haWhAU-ue5uVAldE9HCT17xNy2oh8qV7uj_DzUK68KmnuoJWw&usqp=CAc ')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+<img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRze6vSMypdYdyJdJ9EIWsn6xk9vTaHU2gbLgJt8W7LxddrEHXQEvIaXpldGTHYQixgGjgQk5BvcXtAnfcdVCK-6cXjfQqfIWhqjCzQHgM26xrHZ8X-eh4jufW2DcFOOxVIJZe-QQ&usqp=CAc">
+<h4> RiteBite Max Protein Ultimate Bar | Flavour Choco Berry</h4>
+<div class="price">₹399 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart(' RiteBite Max Protein Ultimate Bar | Flavour Choco Berry',399,'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRze6vSMypdYdyJdJ9EIWsn6xk9vTaHU2gbLgJt8W7LxddrEHXQEvIaXpldGTHYQixgGjgQk5BvcXtAnfcdVCK-6cXjfQqfIWhqjCzQHgM26xrHZ8X-eh4jufW2DcFOOxVIJZe-QQ&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' RiteBite Max Protein Ultimate Bar | Flavour Choco Berry',399,'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRze6vSMypdYdyJdJ9EIWsn6xk9vTaHU2gbLgJt8W7LxddrEHXQEvIaXpldGTHYQixgGjgQk5BvcXtAnfcdVCK-6cXjfQqfIWhqjCzQHgM26xrHZ8X-eh4jufW2DcFOOxVIJZe-QQ&usqp=CAc')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+  <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRJeH5Oy-u0gMwhOcXKk4mOGjA4bNIPcgjfiGlSvMiU5umFU3RV1XQL64rI549C6kN9zrj0UYJA6iYH4LyIFVBzU2BJr3Rjh18p_GEmJJ3oDHo9eLY6kXuGfvtFOc55R22XyICDiA&usqp=CAc">
+  <h4> Slims Chocolate Peanut Butter (10g Protein)</h4>
+<div class="price">₹50 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Slims Chocolate Peanut Butter (10g Protein)',50,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRJeH5Oy-u0gMwhOcXKk4mOGjA4bNIPcgjfiGlSvMiU5umFU3RV1XQL64rI549C6kN9zrj0UYJA6iYH4LyIFVBzU2BJr3Rjh18p_GEmJJ3oDHo9eLY6kXuGfvtFOc55R22XyICDiA&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Slims Chocolate Peanut Butter (10g Protein)',50,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRJeH5Oy-u0gMwhOcXKk4mOGjA4bNIPcgjfiGlSvMiU5umFU3RV1XQL64rI549C6kN9zrj0UYJA6iYH4LyIFVBzU2BJr3Rjh18p_GEmJJ3oDHo9eLY6kXuGfvtFOc55R22XyICDiA&usqp=CAc')">Buy Now</button>         
+</div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+<img src=" https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTSt7EUmumZA9DOf1oriOzb5lrEgOKjVa7ZYWDlvPlbCiavUgA2p6eAjh9uoFlkDj46C-U-NDgvXC42OGdgR3ZJWEiJV53MPvHTowNlUgUZIvBWozQDhMj4H8NoqSFEKBUFe2DTVw&usqp=CAc">
+<h4> Protein Bar - Choco Peanut Butter (11g Protein)</h4>
+<div class="price">₹39 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Protein Bar - Choco Peanut Butter (11g Protein)',50,'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTSt7EUmumZA9DOf1oriOzb5lrEgOKjVa7ZYWDlvPlbCiavUgA2p6eAjh9uoFlkDj46C-U-NDgvXC42OGdgR3ZJWEiJV53MPvHTowNlUgUZIvBWozQDhMj4H8NoqSFEKBUFe2DTVw&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Protein Bar - Choco Peanut Butter (11g Protein)',50,'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTSt7EUmumZA9DOf1oriOzb5lrEgOKjVa7ZYWDlvPlbCiavUgA2p6eAjh9uoFlkDj46C-U-NDgvXC42OGdgR3ZJWEiJV53MPvHTowNlUgUZIvBWozQDhMj4H8NoqSFEKBUFe2DTVw&usqp=CAc')">Buy Now</button>         
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSIJfHFuTGO5PKXZ5ffAQQTDcewHhz5OChVtsIlqta1KyztCFXRVFzorDoeOfP-qE0YcVsM9YGBFFWXyLtAbqz1Iep0Mlpb1AUEIaZ6bMZoC8AilEs8CDqXlmWR12P_MZ5Xlo8QTz4&usqp=CAc">
+<h4> Yogabar Energy Bars Chocolate Chunk </h4>
+<div class="price">₹299 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Yogabar Energy Bars Chocolate Chunk',299,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSIJfHFuTGO5PKXZ5ffAQQTDcewHhz5OChVtsIlqta1KyztCFXRVFzorDoeOfP-qE0YcVsM9YGBFFWXyLtAbqz1Iep0Mlpb1AUEIaZ6bMZoC8AilEs8CDqXlmWR12P_MZ5Xlo8QTz4&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Yogabar Energy Bars Chocolate Chunk',299,'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSIJfHFuTGO5PKXZ5ffAQQTDcewHhz5OChVtsIlqta1KyztCFXRVFzorDoeOfP-qE0YcVsM9YGBFFWXyLtAbqz1Iep0Mlpb1AUEIaZ6bMZoC8AilEs8CDqXlmWR12P_MZ5Xlo8QTz4&usqp=CAc')">Buy Now</button>         
+</div>
+</div>
+
+<!-- CARD 7 -->
+<div class="card">
+<img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRkEu2hTR_sjyTXilubFUldm0kRO5X-oKyHxjPP4m1ZJS1iJBFM4Ys2NmAPgPt8_Mvnd374UVIs6e9XLi-6A4n6GRtVolINsn9CZsgmvec1K0oG-Xb_FCS5ORyhzKJ8ITiI94sF2ek&usqp=CAc">
+<h4> Yogabar Breakfast Bars Variety Pack</h4>
+<div class="price">₹179 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Yogabar Breakfast Bars Variety Pack',179,'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRkEu2hTR_sjyTXilubFUldm0kRO5X-oKyHxjPP4m1ZJS1iJBFM4Ys2NmAPgPt8_Mvnd374UVIs6e9XLi-6A4n6GRtVolINsn9CZsgmvec1K0oG-Xb_FCS5ORyhzKJ8ITiI94sF2ek&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Yogabar Breakfast Bars Variety Pack',179,'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRkEu2hTR_sjyTXilubFUldm0kRO5X-oKyHxjPP4m1ZJS1iJBFM4Ys2NmAPgPt8_Mvnd374UVIs6e9XLi-6A4n6GRtVolINsn9CZsgmvec1K0oG-Xb_FCS5ORyhzKJ8ITiI94sF2ek&usqp=CAc')">Buy Now</button>         
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS2RhMxY87LLxaWyoSyHDPbM_p7f-VnubMmjr3JnuAAHKqSx8xgx-TgW67-0lK0PWAea5ppBFTikK-N_EADVnoTk7J5V28D9x1Br6mg2gRu8_I_6Yae5J6edQJOx3JYXFSY1mZerOBH2Q&usqp=CAc">
+<h4> CaliBar Protein Bar Combo Pack-6 Bars Almond Choco</h4>
+<div class="price">₹498<span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('CaliBar Protein Bar Combo Pack-6 Bars Almond Choco',498,'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS2RhMxY87LLxaWyoSyHDPbM_p7f-VnubMmjr3JnuAAHKqSx8xgx-TgW67-0lK0PWAea5ppBFTikK-N_EADVnoTk7J5V28D9x1Br6mg2gRu8_I_6Yae5J6edQJOx3JYXFSY1mZerOBH2Q&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('CaliBar Protein Bar Combo Pack-6 Bars Almond Choco',498,'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS2RhMxY87LLxaWyoSyHDPbM_p7f-VnubMmjr3JnuAAHKqSx8xgx-TgW67-0lK0PWAea5ppBFTikK-N_EADVnoTk7J5V28D9x1Br6mg2gRu8_I_6Yae5J6edQJOx3JYXFSY1mZerOBH2Q&usqp=CAc')">Buy Now</button>         
+</div>
+</div>
+
+<!-- CARD 9 -->
+<div class="card">
+<img src="https://images.apollo247.in/pub/media/catalog/product/m/u/mus0247_1-april.jpg?tr=q-80,f-webp,w-400,dpr-3,c-at_max%20400w">
+<h4> MuscleBlaze Choco Cranberry Protein Bar, 45 gm</h4>
+<div class="price">₹66 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MuscleBlaze Choco Cranberry Protein Bar, 45 gm',66,'https://images.apollo247.in/pub/media/catalog/product/m/u/mus0247_1-april.jpg?tr=q-80,f-webp,w-400,dpr-3,c-at_max%20400w')">Add to Cart</button>
+<button class="buy" onclick="buyNow('MuscleBlaze Choco Cranberry Protein Bar, 45 gm',66,'https://images.apollo247.in/pub/media/catalog/product/m/u/mus0247_1-april.jpg?tr=q-80,f-webp,w-400,dpr-3,c-at_max%20400w')">Buy Now</button>         
+</div>
+</div>
+
+{% include 'footer.html' %}
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ADD TO CART
+function addToCart(name, price, image) {
+    const product = { name, price, image, qty: 1 };
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// BUY NOW
+function buyNow(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Direct cart page
+    window.location.href = "/cart/";
+}
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Users</title>
+<style>
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#f5f7fb}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px; margin-left: 50px;}.card{background:#fff;padding:22px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.06); margin-left: 50px;}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #eee}th{font-size:14px;color:#666}.btn{border:none;padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer}.delete{background:#ffe5e2;color:#d93025}
+</style></head><body>
+{% include 'sidebar.html' %}
+{% include 'popup.html' %}
+<div class="head"><h1 style="margin:0">Users Management</h1><div>Total: {{ users|length }}</div></div>
+<div class="card"><table><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Phone</th><th>Recent Address</th><th>Action</th></tr></thead><tbody>
+{% for user in users %}<tr><td>{{ user.id }}</td><td>{{ user.username }}</td><td>{{ user.email }}</td><td>{{ user.phone }}</td><td>{{ user.recent_address|default:user.address }}</td><td><form method="post" onsubmit="return confirm('Delete this user?');">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="user_id" value="{{ user.id }}"><button class="btn delete" type="submit">Delete</button></form></td></tr>{% empty %}<tr><td colspan="6">No users found.</td></tr>{% endfor %}
+</tbody></table></div>
+</main></div></body></html>

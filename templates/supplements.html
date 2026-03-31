@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+<head>
+<meta charset="UTF-8">
+<title>Whey Proteins | Syncflex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff;
+
+}
+
+/* Breadcrumb */
+
+.breadcrumb{
+font-size:13px;
+color:#777;
+margin-bottom:15px;
+}
+
+.breadcrumb b{
+color:#000;
+font-weight:500;
+}
+
+/* Header */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.rating{
+font-size:20px;
+font-weight:600;
+}
+
+/* Products */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.name{
+font-size:14px;
+margin:10px 0;
+}
+
+.price{
+font-weight:600;
+}
+
+.off{
+color:green;
+font-size:13px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.cart{
+flex:1;
+border:1px solid #000;
+padding:8px;
+background:white;
+cursor:pointer;
+}
+
+.buy{
+flex:1;
+background:orange;
+border:none;
+padding:8px;
+cursor:pointer;
+}
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background-color:goldenrod;
+}
+</style>
+</head>
+
+<body>
+{% include 'header.html' %}
+<br><br>
+<!--Products-->
+
+<div class="products">
+
+
+
+<!-- CARD 3 -->
+<div class="card">
+<img src=" https://mycf.in/cdn/shop/files/719sUid5MjL._SL1500.jpg?v=1749792011">
+<h4>Carbamide forte Mass Gainer </h4>
+<div class="price">₹2,095 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Natures Bounty Plant Based Omega 3 Supplements',719,' data:image/jpeg;base64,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')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Natures Bounty Plant Based Omega 3 Supplements',719,' data:image/jpeg;base64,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')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+<img src=" https://nutralabz.in/cdn/shop/files/Nutralabz_Bulk_Mass_Gainer_4.jpg?v=1726323749&width=2048">
+<h4> Nutralabz Bulk Mass Gainer</h4>
+<div class="price">₹2,299 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Nutralabz Bulk Mass Gainer',2299,' https://nutralabz.in/cdn/shop/files/Nutralabz_Bulk_Mass_Gainer_4.jpg?v=1726323749&width=2048')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Nutralabz Bulk Mass Gainer',2299,'https://nutralabz.in/cdn/shop/files/Nutralabz_Bulk_Mass_Gainer_4.jpg?v=1726323749&width=2048')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+
+
+<!-- CARD 7 -->
+<div class="card">
+<img src=" https://proteinbar.qa/wp-content/uploads/2024/09/Applied-Nutrition-Professional-Critical-Mass-Lean-Mass-Gainer-Chocolate-Flavour-40-Scoops-2.4kg.jpg">
+<h4> Applied Nutrition Mass Lean Gainer</h4>
+<div class="price">₹2,099 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart(' Applied Nutrition Mass Lean Gainer',2099,' https://proteinbar.qa/wp-content/uploads/2024/09/Applied-Nutrition-Professional-Critical-Mass-Lean-Mass-Gainer-Chocolate-Flavour-40-Scoops-2.4kg.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' Applied Nutrition Mass Lean Gainer',2099,' https://proteinbar.qa/wp-content/uploads/2024/09/Applied-Nutrition-Professional-Critical-Mass-Lean-Mass-Gainer-Chocolate-Flavour-40-Scoops-2.4kg.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="card">
+<img src=" https://bodyholicnutrition.com/wp-content/uploads/al_opt_content/IMAGE/bodyholicnutrition.com/wp-content/uploads/2025/04/26.jpg.bv_resized_mobile.jpg.bv.webp?bv_host=bodyholicnutrition.com">
+<h4> Bodyholic Nutrition Lean Mass Gainer</h4>
+<div class="price">₹2,199 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Bodyholic Nutrition Lean Mass Gainer',2199,'https://bodyholicnutrition.com/wp-content/uploads/al_opt_content/IMAGE/bodyholicnutrition.com/wp-content/uploads/2025/04/26.jpg.bv_resized_mobile.jpg.bv.webp?bv_host=bodyholicnutrition.com')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Bodyholic Nutrition Lean Mass Gainer',2199,'https://bodyholicnutrition.com/wp-content/uploads/al_opt_content/IMAGE/bodyholicnutrition.com/wp-content/uploads/2025/04/26.jpg.bv_resized_mobile.jpg.bv.webp?bv_host=bodyholicnutrition.com')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+
+
+
+
+<!-- CARD 12 -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD_3Q56WnRG4LDQOwVK4t2zbg4LX00pg_8_Q&s ">
+<h4>Nutrabay Fish Oil Omega 3 </h4>
+<div class="price">₹699 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Nutrabay Fish Oil Omega 3 ',699,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD_3Q56WnRG4LDQOwVK4t2zbg4LX00pg_8_Q&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Nutrabay Fish Oil Omega 3 ',699,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD_3Q56WnRG4LDQOwVK4t2zbg4LX00pg_8_Q&s')">Buy Now</button>
+          
+</div>
+</div>
+
+
+<!-- CARD 13 -->
+<div class="card">
+<img src=" https://m.media-amazon.com/images/I/615gzrsW-DL._AC_UF1000,1000_QL80_.jpg">
+<h4> Optimum Nutrition Gold Standard Pre-Workout </h4>
+<div class="price">2,839 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Optimum Nutrition Gold Standard Pre-Workout ',2839,'https://m.media-amazon.com/images/I/615gzrsW-DL._AC_UF1000,1000_QL80_.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Optimum Nutrition Gold Standard Pre-Workout ',2839,'https://m.media-amazon.com/images/I/615gzrsW-DL._AC_UF1000,1000_QL80_.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 14 -->
+<div class="card">
+<img src=" https://images-na.ssl-images-amazon.com/images/I/71ZFpkowMnL._AC_UL165_SR165,165_.jpg">
+<h4> Optimum Nutrition Amped Pre-Workout</h4>
+<div class="price">₹2,297 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Optimum Nutrition Amped Pre-Workout ',2297,'https://images-na.ssl-images-amazon.com/images/I/71ZFpkowMnL._AC_UL165_SR165,165_.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Optimum Nutrition Amped Pre-Workout ',2297,'https://images-na.ssl-images-amazon.com/images/I/71ZFpkowMnL._AC_UL165_SR165,165_.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+
+<!-- CARD 15 -->
+<div class="card">
+<img src="https://27nutrition.com/wp-content/uploads/2022/11/Raw-whey.png ">
+<h4> Nutrition Raw Whey Protein</h4>
+<div class="price">₹2,719 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Nutrition Raw Whey Protein',2719,'https://27nutrition.com/wp-content/uploads/2022/11/Raw-whey.png ')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Nutrition Raw Whey Protein ',2719,'https://27nutrition.com/wp-content/uploads/2022/11/Raw-whey.png ')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 16-->
+<div class="card">
+<img src=" https://5.imimg.com/data5/SELLER/Default/2021/11/VK/VK/ST/25085044/raw-protein-2kg-1--250x250.png">
+<h4> PFN Raw Whey Protein 2KG 66 SERVINGS </h4>
+<div class="price">₹3,399 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('PFN Raw Whey Protein 2KG 66 SERVINGS  ',6540,'https://5.imimg.com/data5/SELLER/Default/2021/11/VK/VK/ST/25085044/raw-protein-2kg-1--250x250.png')">Add to Cart</button>
+<button class="buy" onclick="buyNow('PFN Raw Whey Protein 2KG 66 SERVINGS ',6540,'https://5.imimg.com/data5/SELLER/Default/2021/11/VK/VK/ST/25085044/raw-protein-2kg-1--250x250.png')">Buy Now</button>
+          
+</div>
+</div>
+
+
+<!-- CARD 17 -->
+<div class="card">
+<img src=" https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR41n5Bw9s0oAP8oswVoBwVQaF3bHt1ERd2xdIUnN3sV1fzpxuIcJ9Ko6EhPIHIMMkHfY9SGUwNC4xnah_2Czc5ccjiEBlDkiZYmQbPPqUQ7_NdXq_ctK_9PxLoR1X2l5I9Z2aqkw&usqp=CAc">
+<h4>California Gold Nutrition, Sport, BCAA Powder<h4>
+<div class="price">₹3,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('California Gold Nutrition, Sport, BCAA Powder ',3599,' https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR41n5Bw9s0oAP8oswVoBwVQaF3bHt1ERd2xdIUnN3sV1fzpxuIcJ9Ko6EhPIHIMMkHfY9SGUwNC4xnah_2Czc5ccjiEBlDkiZYmQbPPqUQ7_NdXq_ctK_9PxLoR1X2l5I9Z2aqkw&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('California Gold Nutrition, Sport, BCAA Powder',3599,' https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR41n5Bw9s0oAP8oswVoBwVQaF3bHt1ERd2xdIUnN3sV1fzpxuIcJ9Ko6EhPIHIMMkHfY9SGUwNC4xnah_2Czc5ccjiEBlDkiZYmQbPPqUQ7_NdXq_ctK_9PxLoR1X2l5I9Z2aqkw&usqp=CAc')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 18 -->
+<div class="card">
+  <img src=" https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQph66-7MvWYZf2zQwH-Dpls5vum17h_GTTA1JV3dgmE8ToElaHX9ieqEwIg_yiLw27ieTjg2nRSwnxBHvXpfoAolOGNU56RHzDqZSlKL4ZPgGL720mkEBJ9GUJTITuKoFxVwO9wQ&usqp=CAc">
+  <h4> AS-IT-IS ATOM BCAA 250g with L-arginine</h4>
+<div class="price">₹689 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('AS-IT-IS ATOM BCAA 250g with L-arginine',689,'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQph66-7MvWYZf2zQwH-Dpls5vum17h_GTTA1JV3dgmE8ToElaHX9ieqEwIg_yiLw27ieTjg2nRSwnxBHvXpfoAolOGNU56RHzDqZSlKL4ZPgGL720mkEBJ9GUJTITuKoFxVwO9wQ&usqp=CAc')">Add to Cart</button>
+<button class="buy" onclick="buyNow('AS-IT-IS ATOM BCAA 250g with L-arginine',689,'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQph66-7MvWYZf2zQwH-Dpls5vum17h_GTTA1JV3dgmE8ToElaHX9ieqEwIg_yiLw27ieTjg2nRSwnxBHvXpfoAolOGNU56RHzDqZSlKL4ZPgGL720mkEBJ9GUJTITuKoFxVwO9wQ&usqp=CAc')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+
+<!-- CARD 19-->
+<div class="card">
+<img src=" https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTz8wEKmz5bSjjvEMVRFl8om0hVOepAv6iCSDOP17XJvEDmz-49-nzFckE0epvtU14WuxuaOwUM6pI_t3jzrueY70mll7mt59X6OMzcU4QKDeFwdiI4AAuZdVZy-Jn8OIBxIW7c8g&usqp=CAc">
+<h4>Optimum Nutrition, Micronized Creatine Powder, Unflavored, 10.58 oz (300 g) </h4>
+<div class="price">₹2,151 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Optimum Nutrition, Micronized Creatine Powder, Unflavored, 10.58 oz (300 g)  ',2151,' https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTz8wEKmz5bSjjvEMVRFl8om0hVOepAv6iCSDOP17XJvEDmz-49-nzFckE0epvtU14WuxuaOwUM6pI_t3jzrueY70mll7mt59X6OMzcU4QKDeFwdiI4AAuZdVZy-Jn8OIBxIW7c8g&usqp=CA')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Optimum Nutrition, Micronized Creatine Powder, Unflavored, 10.58 oz (300 g) ',2151,' https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTz8wEKmz5bSjjvEMVRFl8om0hVOepAv6iCSDOP17XJvEDmz-49-nzFckE0epvtU14WuxuaOwUM6pI_t3jzrueY70mll7mt59X6OMzcU4QKDeFwdiI4AAuZdVZy-Jn8OIBxIW7c8g&usqp=CA')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 20 -->
+<div class="card">
+<img src="https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/cgn/cgn01059/v/144.jpg">
+<h4>California Gold Nutrition, Sport, Pure Creatine Monohydrate, Unflavored, 1 lb (454 g)</h4>
+<div class="price">₹1,699 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('California Gold Nutrition, Sport, Pure Creatine Monohydrate, Unflavored, 1 lb (454 g)',1699,'https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/cgn/cgn01059/v/144.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('California Gold Nutrition, Sport, Pure Creatine Monohydrate, Unflavored, 1 lb (454 g)',1699,'https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/cgn/cgn01059/v/144.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ADD TO CART
+function addToCart(name, price, image) {
+    const product = { name, price, image, qty: 1 };
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// BUY NOW
+function buyNow(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Direct cart page
+    window.location.href = "/cart/";
+}
+
+
+
+</script>
+
+</body>
+</html>

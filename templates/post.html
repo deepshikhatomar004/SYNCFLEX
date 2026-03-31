@@ -1,0 +1,281 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post Workout| Syncflex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff;
+
+}
+
+/* Breadcrumb */
+
+.breadcrumb{
+font-size:13px;
+color:#777;
+margin-bottom:15px;
+}
+
+.breadcrumb b{
+color:#000;
+font-weight:500;
+}
+
+/* Header */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.rating{
+font-size:20px;
+font-weight:600;
+}
+
+/* Products */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.name{
+font-size:14px;
+margin:10px 0;
+}
+
+.price{
+font-weight:600;
+}
+
+.off{
+color:green;
+font-size:13px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.cart{
+flex:1;
+border:1px solid #000;
+padding:8px;
+background:white;
+cursor:pointer;
+}
+
+.buy{
+flex:1;
+background:orange;
+border:none;
+padding:8px;
+cursor:pointer;
+}
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background-color:goldenrod;
+}
+
+
+
+</style>
+</head>
+
+<body>
+  {% include 'header.html' %}
+
+<br><br>
+<!-- Header -->
+
+<div class="top">
+<h2>Post Workout </h2>
+<div class="rating">4.5 ★</div>
+</div>
+
+
+
+<!--Products-->
+
+<div class="products">
+
+
+
+
+
+<!-- CARD 1 -->
+<div class="card">
+<img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxN-PXm8ZjL7VnvHr33fcVsnwzprFkpK9n7A&s">
+<h4> PRO+ Post-Workout Pro Series</h4>
+<div class="price">₹2,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('PRO+ Post-Workout Pro Series',2599,' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxN-PXm8ZjL7VnvHr33fcVsnwzprFkpK9n7A&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' PRO+ Post-Workout Pro Series',2599,' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxN-PXm8ZjL7VnvHr33fcVsnwzprFkpK9n7A&s')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 2-->
+<div class="card">
+<img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHc4c8a2feYKVGS7iFaazQqZd_6VTfNIYt7tlVVTv_1A&s">
+<h4> AML Post-Workout </h4>
+<div class="price">₹1,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('AML Post-Workout',1599,' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHc4c8a2feYKVGS7iFaazQqZd_6VTfNIYt7tlVVTv_1A&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow('AML Post-Workout',1599,' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHc4c8a2feYKVGS7iFaazQqZd_6VTfNIYt7tlVVTv_1A&s')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+<img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrdUtyFzmow6PziyncVZEm__mB7Ce2Yb4Oug&s">
+<h4>Core Nutritionals Post-Workout  </h4>
+<div class="price">₹2,300 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Core Nutritionals Post-Workout',2300,' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrdUtyFzmow6PziyncVZEm__mB7Ce2Yb4Oug&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Core Nutritionals Post-Workout',2300,' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrdUtyFzmow6PziyncVZEm__mB7Ce2Yb4Oug&s')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+<img src=" https://cpimg.tistatic.com/5779789/b/5/post-workout-protein-powder.jpeg">
+<h4> Post-Workout Powder</h4>
+<div class="price">₹1,399 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Post-Workout Powder',1399,' https://cpimg.tistatic.com/5779789/b/5/post-workout-protein-powder.jpeg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Post-Workout Powder',1399,' https://cpimg.tistatic.com/5779789/b/5/post-workout-protein-powder.jpeg')">Buy Now</button>
+          
+</div>
+</div>
+
+
+
+<!-- CARD 5-->
+<div class="card">
+<img src="https://xxlmalta.com/cdn/shop/files/advanced-post-workout-461145_1024x1024.jpg?v=1717767897">
+<h4>XXL Nutrition Advanced Post-Workout   </h4>
+<div class="price">₹5,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('XXL Nutrition Advanced Post-Workout',5599,'https://xxlmalta.com/cdn/shop/files/advanced-post-workout-461145_1024x1024.jpg?v=1717767897')">Add to Cart</button>
+<button class="buy" onclick="buyNow('XXL Nutrition Advanced Post-Workout',5599,'https://xxlmalta.com/cdn/shop/files/advanced-post-workout-461145_1024x1024.jpg?v=1717767897')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+<img src=" https://beast.co.uk/cdn/shop/files/RECOVER_STRAWBERRYCHEESECAKE_ECOM_FRONT_1280x.png?v=1765529658">
+<h4>  Beast Recover  Post-Workout</h4>
+
+<div class="price">₹6,322 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Beast Recover  Post-Workout',6322,' https://beast.co.uk/cdn/shop/files/RECOVER_STRAWBERRYCHEESECAKE_ECOM_FRONT_1280x.png?v=1765529658')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' Beast Recover  Post-Workout',6322,' https://beast.co.uk/cdn/shop/files/RECOVER_STRAWBERRYCHEESECAKE_ECOM_FRONT_1280x.png?v=1765529658')">Buy Now</button>
+          
+</div>
+</div>
+
+</div>
+
+{% include 'footer.html' %}
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ADD TO CART
+function addToCart(name, price, image) {
+    const product = { name, price, image, qty: 1 };
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// BUY NOW
+function buyNow(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Direct cart page
+    window.location.href = "/cart/";
+}
+
+
+
+</script>
+
+</body>
+</html>

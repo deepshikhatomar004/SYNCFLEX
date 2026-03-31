@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+<head>
+<meta charset="UTF-8">
+<title>Whey Proteins | Syncflex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff;
+
+}
+
+/* Breadcrumb */
+
+.breadcrumb{
+font-size:13px;
+color:#777;
+margin-bottom:15px;
+}
+
+.breadcrumb b{
+color:#000;
+font-weight:500;
+}
+
+/* Header */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.rating{
+font-size:20px;
+font-weight:600;
+}
+
+/* Products */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.name{
+font-size:14px;
+margin:10px 0;
+}
+
+.price{
+font-weight:600;
+}
+
+.off{
+color:green;
+font-size:13px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.cart{
+flex:1;
+border:1px solid #000;
+padding:8px;
+background:white;
+cursor:pointer;
+}
+
+.buy{
+flex:1;
+background:orange;
+border:none;
+padding:8px;
+cursor:pointer;
+}
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background-color:goldenrod;
+}
+
+
+</style>
+</head>
+
+<body>
+{% include 'header.html' %}
+<br><br>
+<!-- Header -->
+
+<div class="top">
+<h2>Shakers </h2>
+<div class="rating">4.5 ★</div>
+</div>
+
+
+
+<!--Products-->
+
+<div class="products">
+
+
+
+
+<!-- CARD 3 -->
+<div class="card">
+<img src="https://img6.hkrtcdn.com/39258/prd_3925775-MuscleBlaze-Steel-Shaker-Pro-Midnight-Black-700-ml_o.jpg">
+<h4> MuscleBlaze Protein Shaker Bottle</h4>
+<div class="price">₹1,599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MuscleBlaze Protein Shaker Bottle',1599,'https://img6.hkrtcdn.com/39258/prd_3925775-MuscleBlaze-Steel-Shaker-Pro-Midnight-Black-700-ml_o.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' MuscleBlaze Protein Shaker Bottle',1599,'https://img6.hkrtcdn.com/39258/prd_3925775-MuscleBlaze-Steel-Shaker-Pro-Midnight-Black-700-ml_o.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKsXAsgSXCcqHSpZvq1lRmgIgP-LONpzBnkA&s">
+<h4> Hack Athletics Premium Stainless steel Shaker Bottle</h4>
+<div class="price">₹1,299 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Hack Athletics Premium Stainless steel Shaker Bottle',1299,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKsXAsgSXCcqHSpZvq1lRmgIgP-LONpzBnkA&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' Hack Athletics Premium Stainless steel Shaker Bottle',1299,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKsXAsgSXCcqHSpZvq1lRmgIgP-LONpzBnkA&s')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/51BrLi8YT5L._AC_SR290,290_.jpg">
+<h4> Boldfit Gym Shaker For Protein Shake Leakproof Shaker Bottle</h4>
+<div class="price">₹499 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Boldfit Gym Shaker For Protein Shake Leakproof Shaker Bottle',499,'https://m.media-amazon.com/images/I/51BrLi8YT5L._AC_SR290,290_.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' Boldfit Gym Shaker For Protein Shake Leakproof Shaker Bottle',499,'https://m.media-amazon.com/images/I/51BrLi8YT5L._AC_SR290,290_.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/410S10mwRTL._AC_UL320_.jpg ">
+<h4>MuscleBlaze Stainless Steel Gym Shaker Pro</h4>
+<div class="price">₹949 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MuscleBlaze Stainless Steel Gym Shaker Pro',949,'https://m.media-amazon.com/images/I/410S10mwRTL._AC_UL320_.jpg ')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' MuscleBlaze Stainless Steel Gym Shaker Pro',949,'https://m.media-amazon.com/images/I/410S10mwRTL._AC_UL320_.jpg ')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 7 -->
+<div class="card">
+<img src=" https://images-eu.ssl-images-amazon.com/images/I/61mEe7s8T2L._AC_UL165_SR165,165_.jpg">
+<h4> MuscleBlaze Stainless Steel Gym Shaker</h4>
+<div class="price">₹499 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart(' MuscleBlaze Stainless Steel Gym Shaker',499,' https://images-eu.ssl-images-amazon.com/images/I/61mEe7s8T2L._AC_UL165_SR165,165_.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' MuscleBlaze Stainless Steel Gym Shaker',499,' https://images-eu.ssl-images-amazon.com/images/I/61mEe7s8T2L._AC_UL165_SR165,165_.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="card">
+<img src="https://images-eu.ssl-images-amazon.com/images/I/610dpKw6z6L._AC_UL165_SR165,165_.jpg ">
+<h4>CELLO Mighty Energy Stainless Steel Gym Shaker Bottle </h4>
+<div class="price">₹599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('CELLO Mighty Energy Stainless Steel Gym Shaker Bottle',599,'https://images-eu.ssl-images-amazon.com/images/I/610dpKw6z6L._AC_UL165_SR165,165_.jpg ')">Add to Cart</button>
+<button class="buy" onclick="buyNow('CELLO Mighty Energy Stainless Steel Gym Shaker Bottle',599,'https://images-eu.ssl-images-amazon.com/images/I/610dpKw6z6L._AC_UL165_SR165,165_.jpg ')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 9 -->
+<div class="card">
+<img src=" https://images-eu.ssl-images-amazon.com/images/I/713aH+uzekL._AC_UL165_SR165,165_.jpg">
+<h4> BoldFit Stainless Steel Gym Shaker Bottle  </h4>
+<div class="price">₹749 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('BoldFit Stainless Steel Gym Shaker Bottle',749,'https://images-eu.ssl-images-amazon.com/images/I/713aH+uzekL._AC_UL165_SR165,165_.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow(' BoldFit Stainless Steel Gym Shaker Bottle',749,'https://images-eu.ssl-images-amazon.com/images/I/713aH+uzekL._AC_UL165_SR165,165_.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+<!-- CARD 10 -->
+<div class="card">
+<img src=" https://images-eu.ssl-images-amazon.com/images/I/71R0f3JVGlL._AC_UL165_SR165,165_.jpg">
+<h4>Healthify Shaker For Gym Premium Stainless Steel Bottle  </h4>
+<div class="price">₹999 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Healthify Shaker For Gym Premium Stainless Steel Bottle',999,' https://images-eu.ssl-images-amazon.com/images/I/71R0f3JVGlL._AC_UL165_SR165,165_.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Healthify Shaker For Gym Premium Stainless Steel Bottle',999,' https://images-eu.ssl-images-amazon.com/images/I/71R0f3JVGlL._AC_UL165_SR165,165_.jpg')">Buy Now</button>
+          
+</div>
+</div>
+
+</div>
+{% include 'footer.html' %}
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ADD TO CART
+function addToCart(name, price, image) {
+    const product = { name, price, image, qty: 1 };
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// BUY NOW
+function buyNow(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Direct cart page
+    window.location.href = "/cart/";
+}
+
+
+
+</script>
+
+</body>
+</html>

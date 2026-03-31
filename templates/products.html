@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Products | SyncFlex</title>
+<style>
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#f6f8fc;color:#18212f}.page-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:18px}.page-head h1{margin:0;font-size:30px}.page-head p{margin:8px 0 0;color:#6b7280}.grid{display:grid;grid-template-columns:360px 1fr;gap:20px}.card{background:#fff;padding:22px;border-radius:22px;box-shadow:0 10px 24px rgba(15,23,42,.05);border:1px solid #edf1f6}label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:#374151}input{width:80%;padding:12px 14px;margin:0 0 14px;border:1px solid #dbe3ec;border-radius:14px;font-size:14px;outline:none}input:focus{border-color:#ff6a00;box-shadow:0 0 0 4px rgba(255,106,0,.12)}.primary,.small,.danger{border:none;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{background:linear-gradient(135deg,#ff512f,#ff7b00);color:#fff;padding:12px;width:100%}.small{background:#eef4ff;color:#174ea6;padding:9px 13px}.danger{background:#ffe7e3;color:#d93025;padding:9px 13px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:14px 10px;text-align:left;border-bottom:1px solid #edf1f6;vertical-align:middle}th{font-size:14px;color:#6b7280}.actions{display:flex;gap:8px;flex-wrap:wrap}.thumb{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#f6f8fc;border:1px solid #edf1f6}.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff3e0;color:#ff7b00;font-size:12px;font-weight:700}.help{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff7ef;color:#7a4a14;font-size:13px;line-height:1.5}.empty{padding:18px;color:#6b7280;text-align:center}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+{% include 'sidebar.html' %}
+{% include 'popup.html' %}
+<div class="page-head">
+  <div>
+    <h1 style="margin-left: 50px;">Products Management</h1>
+    
+  </div>
+</div>
+<div class="grid">
+  <div class="card" style="margin-left: 50px;">
+    <h3 style="margin:0 0 16px 0">{% if edit_product %}Edit Product{% else %}Add Product{% endif %}</h3>
+    <form method="post"  >
+      {% csrf_token %}
+      <input type="hidden" name="action" value="{% if edit_product %}update{% else %}create{% endif %}">
+      {% if edit_product %}<input type="hidden" name="product_id" value="{{ edit_product.id }}">{% endif %}
+      <label>Name</label><input type="text" name="name" value="{{ edit_product.name|default:'' }}" required>
+      <label>Price</label><input type="number" name="price" step="0.01" value="{{ edit_product.price|default:'' }}" required>
+      <label>Category</label><input type="text" name="category" value="{{ edit_product.category|default:'' }}">
+      <label>Image URL</label><input type="text" name="image" value="{{ edit_product.image|default:'' }}">
+      <button class="primary" type="submit">{% if edit_product %}Update Product{% else %}Add Product{% endif %}</button>
+    </form>
+    
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Image</th><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for product in products %}
+          <tr>
+            <td><img class="thumb" src="{{ product.image|default:'https://via.placeholder.com/80x80?text=Item' }}" alt="{{ product.name }}"></td>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td><span class="tag">{{ product.category|default:'General' }}</span></td>
+            <td>₹{{ product.price }}</td>
+            <td class="actions">
+              <a class="small" href="{% url 'products' %}?edit={{ product.id }}">Edit</a>
+              <form method="post" onsubmit="return confirm('Delete this product? It will also be removed from website.');">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="product_id" value="{{ product.id }}"><button class="danger" type="submit">Delete</button></form>
+            </td>
+          </tr>
+          {% empty %}<tr><td colspan="6" class="empty">No products found.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main></div></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SyncFlex Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#f5f5f5;margin:0;padding:0;}
+.wrapper{max-width:1100px;margin:30px auto;padding:20px;}
+.item{display:flex;gap:15px;background:white;padding:14px;margin-bottom:12px;border-radius:12px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.08);}
+.item img{width:78px;height:78px;object-fit:contain;border-radius:10px;background:#fafafa;}
+button{padding:5px 10px;cursor:pointer;margin:0 5px;border:none;border-radius:8px;}
+.qty{display:inline-block;min-width:20px;text-align:center;}
+.summary{background:white;padding:18px;border-radius:14px;margin-top:20px;box-shadow:0 6px 18px rgba(0,0,0,.08);}
+.checkout{background:#e63946;color:white;padding:12px 20px;border-radius:10px;font-size:16px;}
+.remove{color:red;cursor:pointer;font-weight:bold;margin-left:10px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.topbar a{text-decoration:none;color:#111;font-weight:700;}
+</style>
+</head>
+<body>
+{% include 'popup.html' %}
+<div class="wrapper">
+  <div class="topbar">
+    <h2>Cart 🛒</h2>
+    <a href="{% url 'home' %}">← Continue Shopping</a>
+  </div>
+  <div id="cart"></div>
+  <div class="summary">
+    <h3 id="subtotal"></h3>
+    <h3 id="shipping"></h3>
+    <h3 id="total"></h3>
+    <button class="checkout" onclick="goCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const isLoggedIn = {{ is_logged_in|yesno:'true,false' }};
+
+function render(){
+  const box = document.getElementById('cart');
+  let subtotal = 0;
+  box.innerHTML = '';
+
+  if(cart.length === 0){
+    box.innerHTML = '<p style="background:#fff;padding:18px;border-radius:12px;">Cart empty 😢</p>';
+    document.getElementById('subtotal').innerText = '';
+    document.getElementById('shipping').innerText = '';
+    document.getElementById('total').innerText = '';
+    return;
+  }
+
+  cart.forEach((p,i)=>{
+    let price = Number(p.price) || 0;
+    let qty = Number(p.qty) || 1;
+    let image = p.image || 'https://via.placeholder.com/70';
+    subtotal += price * qty;
+    box.innerHTML += `
+      <div class="item">
+        <img src="${image}">
+        <div>
+          <b>${p.name}</b>
+          <p>₹${price}</p>
+          <button onclick="changeQty(${i}, -1)">−</button>
+          <span class="qty">${qty}</span>
+          <button onclick="changeQty(${i}, 1)">+</button>
+          <span class="remove" onclick="removeItem(${i})">✖ Remove</span>
+        </div>
+      </div>`;
+  });
+
+  let shipping = subtotal > 0 ? 50 : 0;
+  let total = subtotal + shipping;
+  document.getElementById('subtotal').innerText = 'Subtotal: ₹' + subtotal;
+  document.getElementById('shipping').innerText = 'Shipping: ₹' + shipping;
+  document.getElementById('total').innerText = 'Total: ₹' + total;
+}
+
+function changeQty(index, change){
+  cart[index].qty = Number(cart[index].qty || 1) + change;
+  if(cart[index].qty <= 0){ cart.splice(index, 1); }
+  save();
+}
+function removeItem(index){ cart.splice(index, 1); save(); }
+function save(){ localStorage.setItem('cart', JSON.stringify(cart)); render(); }
+function goCheckout(){
+  if(cart.length === 0){ showPopup('Your cart is empty!', 'warning'); return; }
+  if(!isLoggedIn){ showPopup('Please login first to continue checkout.', 'warning'); setTimeout(()=> window.location.href='{% url 'login' %}', 1200); return; }
+  window.location.href = '{% url 'checkout' %}';
+}
+render();
+</script>
+</body>
+</html>

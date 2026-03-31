@@ -1,0 +1,264 @@
+{% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  background:#0d0d0d;
+  padding:14px 28px;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.nav-left a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+
+.logo{
+  height:46px;
+  width:auto;
+  display:block;
+}
+
+.brand-text{
+  color:#fff;
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:.6px;
+}
+
+.brand-text span{
+  color:orangered;
+}
+
+.nav-center{
+  display:flex;
+  align-items:center;
+  list-style:none;
+  gap:26px;
+  flex:1;
+  justify-content:center;
+  min-width:280px;
+}
+
+.nav-center li a{
+  color:#d8d8d8;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:500;
+  position:relative;
+  white-space:nowrap;
+}
+
+.nav-center li a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#00ff99;
+  transition:.3s;
+}
+
+.nav-center li a:hover{
+  color:#fff;
+}
+
+.nav-center li a:hover::after{
+  width:100%;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.search-box{
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid #2b2b2b;
+  min-width:250px;
+}
+
+.search-box input{
+  border:none;
+  padding:10px 14px;
+  background:transparent;
+  color:#111;
+  outline:none;
+  width:200px;
+}
+
+.search-box button{
+  background:#00ff99;
+  border:none;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.cart-btn,
+.login-btn,
+.admin-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:999px;
+  color:#111;
+  text-decoration:none;
+  font-weight:700;
+  transition:.25s ease;
+  border:none;
+  white-space:nowrap;
+  min-height:40px;
+}
+
+.cart-btn,
+.login-btn{
+  background:orangered;
+}
+
+.admin-btn{
+  background:#ffd54f;
+}
+
+.cart-btn:hover,
+.login-btn:hover{
+  background:#ff5a1f;
+  color:#fff;
+  transform:translateY(-1px);
+}
+
+.admin-btn:hover{
+  background:#ffca28;
+  color:#111;
+  transform:translateY(-1px);
+}
+
+.profile-icon{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#171717;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:16px;
+  text-decoration:none;
+  border:1px solid #2c2c2c;
+}
+
+.profile-icon:hover{
+  background:#222;
+}
+
+@media (max-width:992px){
+  .navbar{
+    padding:14px 16px;
+  }
+
+  .nav-center{
+    order:3;
+    width:100%;
+    justify-content:flex-start;
+    overflow-x:auto;
+    padding-bottom:4px;
+  }
+
+  .search-box{
+    min-width:220px;
+  }
+
+  .search-box input{
+    width:150px;
+  }
+}
+
+@media (max-width:640px){
+  .nav-right{
+    width:100%;
+    justify-content:flex-start;
+  }
+
+  .search-box{
+    flex:1;
+    min-width:unset;
+  }
+
+  .search-box input{
+    width:100%;
+  }
+
+  .brand-text{
+    font-size:21px;
+  }
+}
+</style>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="{% url 'home' %}">
+      <img src="{% static 'Images/syncflex_logo.png' %}" class="logo" alt="SyncFlex Logo">
+      <div class="brand-text">Sync<span>Flex</span></div>
+    </a>
+  </div>
+
+  <ul class="nav-center">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'category' %}">Categories</a></li>
+    <li><a href="{% url 'protein' %}">Proteins</a></li>
+    <li><a href="{% url 'supplement' %}">Supplements</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <form class="search-box">
+      <input type="text" placeholder="Search supplements...">
+      <button type="submit">Search</button>
+    </form>
+
+    <a href="{% url 'cart' %}" class="cart-btn">
+      <i class="fa-solid fa-cart-shopping"></i> Cart
+    </a>
+
+    {% if request.session.user_id %}
+      <a href="{% url 'my_orders' %}" class="login-btn">My Orders</a>
+      <a href="{% url 'profile' %}" title="{{ request.session.username|default:'Profile' }}" style="text-decoration:none; color:white; font-weight:bold;">
+        <span>👋 Hi, {{ request.session.username|default:'User' }}</span>
+      </a>
+    {% else %}
+      <a href="{% url 'login' %}" class="login-btn">Login</a>
+      <a href="{% url 'register' %}" class="profile-icon" title="Register">
+        <i class="fa fa-user-plus"></i>
+      </a>
+    {% endif %}
+  </div>
+</nav>
+
+{% include 'popup.html' %}

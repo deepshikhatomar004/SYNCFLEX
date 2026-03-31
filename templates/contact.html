@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Sync Flex | Contact Us</title>
+    
+   
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #FFF7F0;
+    color: white;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 40px;
+    background: black;
+}
+
+.header h1 {
+    font-size: 36px;
+}
+
+.header span {
+    color: #ff4d00;
+}
+
+/* Contact Section */
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 60px;
+    gap: 40px;
+}
+
+.contact-info, .contact-form {
+    flex: 1;
+    background: #151515;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: #ff4d00;
+    margin-bottom: 15px;
+}
+
+.info-box p {
+    margin: 10px 0;
+}
+
+/* Form */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #1f1f1f;
+    border: none;
+    border-radius: 6px;
+    color: white;
+}
+
+textarea {
+    resize: none;
+    height: 120px;
+}
+
+.contact-form button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #ff4d00;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: #e04300;
+}
+
+#response {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+</style>
+<body>
+
+    {% include 'header.html' %}
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Sync<span>Flex</span></h1>
+        <p>We’re here to power your fitness journey</p>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact-container">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>Have questions about our proteins or supplements?  
+               Reach out to us anytime.</p>
+
+            <div class="info-box">
+                <p>📍 India</p>
+                <p>📧 support@syncflex.com</p>
+                <p>📞 +91 98765 43210</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Contact Form</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+                <p id="response"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   {% include 'footer.html' %}
+    <script>
+
+        function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const response = document.getElementById("response");
+    response.style.color = "#00ff99";
+    response.textContent = "Thank you for contacting Sync Flex 💪 We'll get back to you soon!";
+    
+    this.reset();
+});
+
+    </script>
+
+</body>
+</html>

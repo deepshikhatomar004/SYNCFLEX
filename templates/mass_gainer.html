@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+<meta charset="UTF-8">
+<title>Mass Gainer | Syncflex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.rating{
+font-size:20px;
+font-weight:600;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.price{
+font-weight:600;
+}
+
+.off{
+color:green;
+font-size:13px;
+}
+
+.btn-group{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.btn-group button{
+flex:1;
+padding:8px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#222;
+color:white;
+}
+
+.btn-group .buy{
+background-color:goldenrod;
+}
+
+</style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<br><br>
+
+<div class="top">
+<h2>Mass Gainers</h2>
+<div class="rating">4.5 ★</div>
+</div>
+
+<div class="products">
+
+<!-- CARD -->
+<div class="card">
+<img src="https://cdn2.nutrabay.com/uploads/product/featured_image/product-2661-featured_image-MuscleBlaze_Mass_Gainer_XXL.jpg">
+<h4>MuscleBlaze Mass Gainer XXL</h4>
+<div class="price">₹4157 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('MuscleBlaze Mass Gainer XXL',4157,'https://cdn2.nutrabay.com/uploads/product/featured_image/product-2661-featured_image-MuscleBlaze_Mass_Gainer_XXL.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('MuscleBlaze Mass Gainer XXL',4157,'https://cdn2.nutrabay.com/uploads/product/featured_image/product-2661-featured_image-MuscleBlaze_Mass_Gainer_XXL.jpg')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://c9nutrition.com/cdn/shop/files/GAINERFRONT.png?v=1732361389&width=1946">
+<h4>Muscle Mass Gainer</h4>
+<div class="price">₹2710 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Muscle Mass Gainer',2710,'https://c9nutrition.com/cdn/shop/files/GAINERFRONT.png?v=1732361389&width=1946')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Muscle Mass Gainer',2710,'https://c9nutrition.com/cdn/shop/files/GAINERFRONT.png?v=1732361389&width=1946')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://mycf.in/cdn/shop/files/719sUid5MjL._SL1500.jpg?v=1749792011">
+<h4>Carbamide Forte Mass Gainer</h4>
+<div class="price">₹2095 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Carbamide Forte Mass Gainer',2095,'https://mycf.in/cdn/shop/files/719sUid5MjL._SL1500.jpg?v=1749792011')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Carbamide Forte Mass Gainer',2095,'https://mycf.in/cdn/shop/files/719sUid5MjL._SL1500.jpg?v=1749792011')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://nutralabz.in/cdn/shop/files/Nutralabz_Bulk_Mass_Gainer_4.jpg?v=1726323749&width=2048">
+<h4>Nutralabz Bulk Mass Gainer</h4>
+<div class="price">₹2299 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Nutralabz Bulk Mass Gainer',2299,'https://nutralabz.in/cdn/shop/files/Nutralabz_Bulk_Mass_Gainer_4.jpg?v=1726323749&width=2048')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Nutralabz Bulk Mass Gainer',2299,'https://nutralabz.in/cdn/shop/files/Nutralabz_Bulk_Mass_Gainer_4.jpg?v=1726323749&width=2048')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://ussupplements.in/wp-content/uploads/2024/05/IMG_4984.jpeg">
+<h4>Daily Scoop Builder Whey Protein</h4>
+<div class="price">₹3599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Daily Scoop Builder Whey Protein',3599,'https://ussupplements.in/wp-content/uploads/2024/05/IMG_4984.jpeg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Daily Scoop Builder Whey Protein',3599,'https://ussupplements.in/wp-content/uploads/2024/05/IMG_4984.jpeg')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.avvatarindia.com/images/product_images/1697525196_FOP.jpg">
+<h4>Avvatar Mass Gainer</h4>
+<div class="price">₹2099 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Avvatar Mass Gainer',2099,'https://www.avvatarindia.com/images/product_images/1697525196_FOP.jpg')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Avvatar Mass Gainer',2099,'https://www.avvatarindia.com/images/product_images/1697525196_FOP.jpg')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdh3WLn2y-hy-arwolfrpTa6sfa3x1tqTvyg&s">
+<h4>Nutrabay Gold Mega Mass Gainer</h4>
+<div class="price">₹2015 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Nutrabay Gold Mega Mass Gainer',2015,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdh3WLn2y-hy-arwolfrpTa6sfa3x1tqTvyg&s')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Nutrabay Gold Mega Mass Gainer',2015,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdh3WLn2y-hy-arwolfrpTa6sfa3x1tqTvyg&s')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://sparkfusion.in/cdn/shop/files/HyperMassGainer_6f17744a-e2d4-4ebc-9c6a-4a319eb9534b.png?v=1760204133">
+<h4>Hyper Mass Gainer</h4>
+<div class="price">₹749 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Hyper Mass Gainer',749,'https://sparkfusion.in/cdn/shop/files/HyperMassGainer_6f17744a-e2d4-4ebc-9c6a-4a319eb9534b.png?v=1760204133')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Hyper Mass Gainer',749,'https://sparkfusion.in/cdn/shop/files/HyperMassGainer_6f17744a-e2d4-4ebc-9c6a-4a319eb9534b.png?v=1760204133')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.jiomart.com/images/product/original/rv7bnwnl18/esn-extreme-sports-nutrition-premium-muscle-usa-mass-gainer-protein-with-chocolate-flavor-3-kg-product-images-orv7bnwnl18-p607242313-0-202401081428.jpg?im=Resize=(420,420)">
+<h4>Muscle USA Mass Gainer</h4>
+<div class="price">₹1599 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Muscle USA Mass Gainer',1599,'https://www.jiomart.com/images/product/original/rv7bnwnl18/esn-extreme-sports-nutrition-premium-muscle-usa-mass-gainer-protein-with-chocolate-flavor-3-kg-product-images-orv7bnwnl18-p607242313-0-202401081428.jpg?im=Resize=(420,420)')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Muscle USA Mass Gainer',1599,'https://www.jiomart.com/images/product/original/rv7bnwnl18/esn-extreme-sports-nutrition-premium-muscle-usa-mass-gainer-protein-with-chocolate-flavor-3-kg-product-images-orv7bnwnl18-p607242313-0-202401081428.jpg?im=Resize=(420,420)')">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.supplementsvilla.com/uploads/uploads/64f1aab17a571.png">
+<h4>Avvatar Muscle Gainer 2kg</h4>
+<div class="price">₹3199 <span class="off">15% off</span></div>
+<div class="btn-group">
+<button onclick="addToCart('Avvatar Muscle Gainer 2kg',3199,'https://www.supplementsvilla.com/uploads/uploads/64f1aab17a571.png')">Add to Cart</button>
+<button class="buy" onclick="buyNow('Avvatar Muscle Gainer 2kg',3199,'https://www.supplementsvilla.com/uploads/uploads/64f1aab17a571.png')">Buy Now</button>
+</div>
+</div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ADD TO CART
+function addToCart(name, price, image) {
+
+    name = name.trim();
+    image = image.trim();
+
+    const product = { name, price, image, qty: 1 };
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// BUY NOW
+function buyNow(name, price, image) {
+
+    name = name.trim();
+    image = image.trim();
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.location.href = "{% url 'cart' %}";
+}
+
+</script>
+
+</body>
+</html>
